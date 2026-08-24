@@ -1,7 +1,6 @@
-﻿using UnityEngine;
+﻿//using UnityEngine;
 
-public class SensorParo : MonoBehaviour
-{
+//{
     //  [Header("Referencias")]
     // public Banda_Transportadora banda;   // tu script de la banda
     // public ProcesoTorre procesoTorre;    // script que controla torre y husillo
@@ -28,4 +27,4 @@ public class SensorParo : MonoBehaviour
     //{
     //activado = false;
     //}
-}
+//}

@@ -247,13 +247,16 @@ MonoBehaviour:
   velocidadVertical: 20
   velocidadHusillo: 500
   scriptBandaMaster: {fileID: 397901639}
-  limiteZMin: -2829.008
-  limiteZMax: -2793
+  avanceTorreMax: 33
   limiteYMinSoporte: -24
   limiteYMaxSoporte: 70
-  prefabCorte: {fileID: 6332979444240093518, guid: 5fd6aff9670cea2428ce5598f550a7c0, type: 3}
+  texturaCorte: {fileID: 2800000, guid: 1de650f2c9e0be645805c50543e19cce, type: 3}
   herramienta: {fileID: 1847029036085734327, guid: 5fd6aff9670cea2428ce5598f550a7c0, type: 3}
+  caja: {fileID: 1979032816}
   yaSeMarco: 0
+  tamanoCorte: {x: 22, y: 22}
+  offsetCorte: {x: 0, y: 25.5, z: 0}
+  rotacionCorte: {x: 90, y: 0, z: 0}
 --- !u!4 &326483826
 Transform:
   m_ObjectHideFlags: 0
@@ -291,10 +294,12 @@ MonoBehaviour:
   moverX: 3
   moverZ: 0
   banda_encendida: 0
+  intervaloComunicacion: 0.1
   motorTorre: 0
   pistonSoporte: 0
   motorHusillo: 0
   resetCaja: 0
+  bandera2: 0
   sensorPieza: 0
   sensorTorreLlegada: 0
   sensorSoporteAbajo: 0
@@ -342,10 +347,10 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 1
+  m_UseGravity: 0
   m_IsKinematic: 1
   m_Interpolate: 0
-  m_Constraints: 0
+  m_Constraints: 112
   m_CollisionDetection: 0
 --- !u!1001 &402645379
 PrefabInstance:
@@ -432,7 +437,7 @@ Transform:
   m_GameObject: {fileID: 565714633}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1668.3, y: 142.9, z: -2819.5}
+  m_LocalPosition: {x: 1672.5, y: 142.9, z: -2819.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -452,7 +457,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 603281918}
-  - component: {fileID: 603281917}
   m_Layer: 0
   m_Name: GestorConexion
   m_TagString: Untagged
@@ -460,21 +464,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &603281917
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 603281916}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d6ee403381e736149bbc90a38315905b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  ipPLC: 127.0.0.1
-  animacionActiva: 0
-  velocidadMotor: 0
 --- !u!4 &603281918
 Transform:
   m_ObjectHideFlags: 0
@@ -500,7 +489,6 @@ GameObject:
   m_Component:
   - component: {fileID: 667121396}
   - component: {fileID: 667121395}
-  - component: {fileID: 667121394}
   - component: {fileID: 667121397}
   m_Layer: 0
   m_Name: ZONA DE DETENCCION
@@ -509,18 +497,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &667121394
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 667121393}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b4855046a35869c4194c2f12abbdb1e0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!65 &667121395
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -551,7 +527,7 @@ Transform:
   m_GameObject: {fileID: 667121393}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1568.3, y: 67.9, z: -2824}
+  m_LocalPosition: {x: 1566.2, y: 67.9, z: -2824}
   m_LocalScale: {x: 1, y: 6, z: 55}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -566,22 +542,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 667121393}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0fe20ef7bd7fa714ab4188e09bb83c3e, type: 3}
+  m_Script: {fileID: 11500000, guid: 56bdca9b52674bc4283577380fb5d56e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ipPLC: 127.0.0.1
-  velocidad: 10
-  moverX: 2
-  moverZ: 0
-  banda_encendida: 0
-  motorTorre: 0
-  pistonSoporte: 0
-  motorHusillo: 0
-  resetCaja: 0
-  sensorPieza: 0
-  sensorTorreLlegada: 0
-  sensorSoporteAbajo: 0
-  sensorSoporteArriba: 0
+  scriptBanda: {fileID: 397901639}
 --- !u!1 &705507993
 GameObject:
   m_ObjectHideFlags: 0
@@ -1634,9 +1598,6 @@ PrefabInstance:
     - {fileID: -1713222116878071183, guid: b6c0caadde3a5b94abdb460dd92ff02c, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 5991262723528521294, guid: b6c0caadde3a5b94abdb460dd92ff02c, type: 3}
-      insertIndex: 2
-      addedObject: {fileID: 1225340092}
     - targetCorrespondingSourceObject: {fileID: 5831226175626129688, guid: b6c0caadde3a5b94abdb460dd92ff02c, type: 3}
       insertIndex: -1
       addedObject: {fileID: 397901641}
@@ -1730,37 +1691,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1221659542}
   m_Mesh: {fileID: -5007231454978352860, guid: b6c0caadde3a5b94abdb460dd92ff02c, type: 3}
---- !u!1 &1225340088 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 5991262723528521294, guid: b6c0caadde3a5b94abdb460dd92ff02c, type: 3}
-  m_PrefabInstance: {fileID: 1078656856}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1225340092
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1225340088}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 91a843159c3fd1243ab2ac5975053bc9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  torre: {fileID: 0}
-  husillo: {fileID: 0}
-  soporteHusillo: {fileID: 0}
-  velocidadTorre: 2
-  velocidadVertical: 1
-  velocidadHusillo: 500
-  scriptBandaMaster: {fileID: 0}
-  limiteZMin: 0
-  limiteZMax: 5
-  limiteYMinSoporte: 0.5
-  limiteYMaxSoporte: 2
-  prefabCorte: {fileID: 0}
-  herramienta: {fileID: 0}
-  yaSeMarco: 0
 --- !u!1 &1615747775
 GameObject:
   m_ObjectHideFlags: 0
@@ -1821,7 +1751,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -1989,6 +1919,11 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!4 &1979032816 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 16422912d974a4a47b519c4af9e8072d, type: 3}
+  m_PrefabInstance: {fileID: 784205270}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &2007391824 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 0d51133cadd9c834f9d8f7f5129fc4b3, type: 3}
@@ -2002,8 +1937,8 @@ SceneRoots:
   - {fileID: 705507995}
   - {fileID: 785264427}
   - {fileID: 1715381204}
-  - {fileID: 1078656856}
   - {fileID: 784205270}
+  - {fileID: 1078656856}
   - {fileID: 667121396}
   - {fileID: 326483826}
   - {fileID: 565714634}
